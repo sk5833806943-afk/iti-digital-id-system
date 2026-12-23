@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | ITI Digital ID</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #edf2fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 30px 24px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #0002;
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  background: #102b55;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 18px;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+h2 {
+  text-align: center;
+  color: #102b55;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin: 14px 0 7px;
+  color: #17345f;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #174b91;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #174b91;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+#message {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 13px;
+  color: #b42318;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #174b91;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+  <div class="logo">ITI</div>
+
+  <h2>Admin Login</h2>
+
+  <p class="subtitle">
+    ITI Student Digital ID Management System
+  </p>
+
+  <form id="adminForm">
+
+    <label>Admin Username</label>
+    <input
+      type="text"
+      id="username"
+      placeholder="Enter admin username"
+      autocomplete="username"
+      required
+    >
+
+    <label>Admin Password</label>
+    <input
+      type="password"
+      id="password"
+      placeholder="Enter admin password"
+      autocomplete="current-password"
+      required
+    >
+
+    <button type="submit" id="loginBtn">
+      Login as Admin
+    </button>
+
+  </form>
+
+  <div id="message"></div>
+
+  <a href="/" class="back">Back to Home</a>
+
+</div>
+
+<script>
+document.getElementById("adminForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const button = document.getElementById("loginBtn");
+  const message = document.getElementById("message");
+
+  button.disabled = true;
+  button.textContent = "Please wait...";
+  message.textContent = "";
+
+  try {
+
+    const response = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      credentials: "include",
+      body: JSON.stringify({
+        username: document.getElementById("username").value.trim(),
+        password: document.getElementById("password").value
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      message.textContent =
+        data.message || "Admin login failed.";
+      return;
+    }
+
+    window.location.href = "/admin-dashboard.html";
+
+  } catch (error) {
+    message.textContent =
+      "Server connection failed. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Login as Admin";
+  }
+
+});
+</script>
+
+</body>
+</html>
