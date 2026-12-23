@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>Student Login - ITI Digital ID</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0b1224;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  background: #14213d;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 2px solid #d5b45b;
+}
+
+header h2 {
+  color: #f3cf70;
+}
+
+header a {
+  display: inline-block;
+  margin-top: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.container {
+  width: 92%;
+  max-width: 430px;
+  margin: 55px auto;
+}
+
+.card {
+  background: #162440;
+  border: 1px solid #344968;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+h1 {
+  color: #f3cf70;
+  margin-bottom: 12px;
+  font-size: 26px;
+}
+
+p {
+  color: #c5cee0;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  margin: 20px 0 8px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  background: #0b1224;
+  color: white;
+  border: 1px solid #405574;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #f3cf70;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: #e3bf62;
+  color: #10182a;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+#message {
+  margin-top: 18px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.links {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.links a {
+  color: #f3cf70;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  color: #9eabc0;
+  padding: 25px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>ITI DIGITAL ID</h2>
+  <p>Student Login Portal</p>
+  <a href="/">← Back to Home</a>
+</header>
+
+<main class="container">
+
+<section class="card">
+
+<h1>Student Login</h1>
+
+<p>Login to your student account.</p>
+<p>अपने स्टूडेंट अकाउंट में लॉगिन करें।</p>
+
+<form id="loginForm">
+
+<label>Email Address / ईमेल</label>
+<input
+  type="email"
+  id="email"
+  placeholder="Enter your email"
+  autocomplete="username"
+  required
+>
+
+<label>Password / पासवर्ड</label>
+<input
+  type="password"
+  id="password"
+  placeholder="Enter your password"
+  autocomplete="current-password"
+  required
+>
+
+<button type="submit" id="loginButton">
+LOGIN / लॉगिन करें
+</button>
+
+<p id="message" role="status"></p>
+
+</form>
+
+<div class="links">
+  New Student?
+  <a href="/register.html">Create Account</a>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+ITI Digital ID System | Educational Demo
+</footer>
+
+<script>
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const button = document.getElementById("loginButton");
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  try {
+
+    const response = await fetch("/api/students/login", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email,
+        password
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Login failed.");
+    }
+
+    message.textContent = "Login successful! Redirecting...";
+
+    window.location.href = "/student-dashboard.html";
+
+  } catch (error) {
+
+    message.textContent = error.message;
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+</script>
+
+</body>
+</html>
