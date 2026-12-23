@@ -400,8 +400,18 @@ function filterStudents() {
 }
 
 async function logout() {
-  alert("Please use the server logout route when configured.");
+  try {
+    await fetch("/api/auth/logout", {
+      method: "POST",
+      credentials: "include"
+    });
+  } catch (error) {
+    console.log(error);
+  }
+
+  window.location.href = "/admin-login.html";
 }
+
 
 loadStudents();
 </script>
