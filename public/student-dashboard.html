@@ -281,7 +281,7 @@
 
   async function logout() {
     try {
-      await fetch("/api/students/logout", {
+      await fetch("/api/auth/logout", {
         method: "POST",
         credentials: "include"
       });
