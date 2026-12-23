@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>Student Registration - ITI Digital ID</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0b1224;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  background: #14213d;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #d5b45b;
+}
+
+header h2 {
+  color: #f3cf70;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.container {
+  width: 92%;
+  max-width: 550px;
+  margin: 30px auto;
+}
+
+.card {
+  background: #162440;
+  border: 1px solid #344968;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+h1 {
+  color: #f3cf70;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #b9c6dc;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 14px;
+  color: #e5eaf3;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #405574;
+  border-radius: 8px;
+  background: #0b1224;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #f3cf70;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 8px;
+  background: #e3bf62;
+  color: #10182a;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 20px;
+  color: #c5cee0;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #f3cf70;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #9eabc0;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>ITI DIGITAL ID</h2>
+  <p>Student Registration Portal</p>
+  <a href="/">← Back to Home</a>
+</header>
+
+<main class="container">
+
+<section class="card">
+
+<h1>Student Registration</h1>
+
+<p class="subtitle">
+Create your ITI Student Account.
+अपना नया स्टूडेंट अकाउंट बनाएँ।
+</p>
+
+<form id="registerForm">
+
+<label>Student Full Name / पूरा नाम</label>
+<input
+  type="text"
+  id="name"
+  maxlength="80"
+  placeholder="Enter your full name"
+  required
+>
+
+<label>Email Address / ईमेल</label>
+<input
+  type="email"
+  id="email"
+  maxlength="120"
+  placeholder="Enter your email"
+  required
+>
+
+<label>Password / पासवर्ड</label>
+<input
+  type="password"
+  id="password"
+  minlength="8"
+  maxlength="72"
+  placeholder="Minimum 8 characters"
+  autocomplete="new-password"
+  required
+>
+
+<label>Confirm Password / पासवर्ड दोबारा</label>
+<input
+  type="password"
+  id="confirmPassword"
+  minlength="8"
+  maxlength="72"
+  placeholder="Confirm your password"
+  autocomplete="new-password"
+  required
+>
+
+<label>Roll Number / रोल नंबर</label>
+<input
+  type="text"
+  id="roll"
+  maxlength="40"
+  placeholder="Enter your roll number"
+  required
+>
+
+<label>ITI Trade / ट्रेड</label>
+<select id="trade" required>
+  <option value="">Select ITI Trade</option>
+  <option value="IT">Information Technology (IT)</option>
+  <option value="COPA">COPA</option>
+  <option value="Electrician">Electrician</option>
+  <option value="Fitter">Fitter</option>
+  <option value="Welder">Welder</option>
+  <option value="Other">Other</option>
+</select>
+
+<label>Institute Name / संस्थान का नाम</label>
+<input
+  type="text"
+  id="institute"
+  maxlength="150"
+  placeholder="Enter ITI institute name"
+  required
+>
+
+<label>Session / शैक्षणिक सत्र</label>
+<input
+  type="text"
+  id="session"
+  maxlength="20"
+  placeholder="Example: 2026-2027"
+  pattern="[0-9]{4}-[0-9]{4}"
+  title="Enter session like 2026-2027"
+  required
+>
+
+<button type="submit" id="submitButton">
+REGISTER NOW / रजिस्टर करें
+</button>
+
+<p id="message" role="status"></p>
+
+</form>
+
+<div class="login-link">
+Already registered? <a href="/login.html">Student Login</a>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+ITI Digital ID System | Educational Demo
+</footer>
+
+<script>
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitButton");
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const roll = document.getElementById("roll").value.trim();
+  const trade = document.getElementById("trade").value;
+  const institute = document.getElementById("institute").value.trim();
+  const session = document.getElementById("session").value.trim();
+
+  if (password !== confirmPassword) {
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  if (password.length < 8 || password.length > 72) {
+    message.textContent = "Password must be 8 to 72 characters.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Creating your account...";
+
+  try {
+
+    const response = await fetch("/api/students/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        password,
+        roll,
+        trade,
+        institute,
+        session
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Registration failed.");
+    }
+
+    message.textContent =
+      "Registration successful! Student ID: " +
+      result.student.studentId +
+      ". Redirecting to login...";
+
+    form.reset();
+
+    setTimeout(() => {
+      window.location.href = "/login.html";
+    }, 2500);
+
+  } catch (error) {
+
+    message.textContent = error.message;
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+</script>
+
+</body>
+</html>
