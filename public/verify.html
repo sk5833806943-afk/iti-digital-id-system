@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student ID Verification | ITI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #edf2fa;
+  color: #17345f;
+  padding: 20px;
+}
+
+header {
+  background: #102b55;
+  color: white;
+  padding: 22px 12px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+header h1 {
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+header p {
+  font-size: 13px;
+}
+
+.container {
+  max-width: 550px;
+  margin: 28px auto;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px #00000012;
+}
+
+.card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #102b55;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: #174b91;
+  color: white;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 20px;
+}
+
+.status {
+  padding: 14px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 17px;
+  font-weight: bold;
+}
+
+.valid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.invalid {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e5eaf2;
+  font-size: 14px;
+}
+
+.detail span {
+  color: #64748b;
+}
+
+.detail strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ITI DIGITAL ID SYSTEM</h1>
+  <p>Public Student ID Verification Portal</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+
+    <h2>Verify Student ID</h2>
+
+    <form id="verifyForm">
+      <input
+        type="text"
+        id="studentId"
+        placeholder="Enter Student ID"
+        required
+      >
+
+      <button type="submit">Verify ID</button>
+    </form>
+
+    <div id="result"></div>
+
+    <p class="note">
+      यह एक Educational Demo Verification System है।
+      यह सरकारी प्रमाणपत्र या आधिकारिक ITI सत्यापन पोर्टल नहीं है।
+    </p>
+
+  </div>
+
+</div>
+
+<footer>
+  ITI Student Digital ID & Certificate Verification System
+</footer>
+
+<script>
+const form = document.getElementById("verifyForm");
+const resultBox = document.getElementById("result");
+const studentIdInput = document.getElementById("studentId");
+
+function showError(message) {
+  resultBox.innerHTML = "";
+
+  const status = document.createElement("div");
+  status.className = "status invalid";
+  status.textContent = message;
+
+  resultBox.appendChild(status);
+}
+
+function addDetail(label, value) {
+  const row = document.createElement("div");
+  row.className = "detail";
+
+  const left = document.createElement("span");
+  left.textContent = label;
+
+  const right = document.createElement("strong");
+  right.textContent = value || "-";
+
+  row.append(left, right);
+  resultBox.appendChild(row);
+}
+
+async function verifyStudent(id) {
+  if (!id.trim()) {
+    showError("Please enter a Student ID.");
+    return;
+  }
+
+  resultBox.innerHTML = "Checking Student ID...";
+
+  try {
+    const response = await fetch(
+      "/api/verify/" + encodeURIComponent(id.trim())
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      showError(data.message || "Student ID not found.");
+      return;
+    }
+
+    const student = data.student || data;
+
+    if (!student || (!student._id && !student.studentId)) {
+      showError(data.message || "Student record not found.");
+      return;
+    }
+
+    resultBox.innerHTML = "";
+
+    const status = document.createElement("div");
+    status.className = "status valid";
+    status.textContent = "✓ STUDENT ID RECORD FOUND";
+    resultBox.appendChild(status);
+
+    addDetail("Student Name", student.name);
+    addDetail("Student ID", student._id || student.studentId);
+    addDetail("Roll Number", student.rollNumber || student.roll);
+    addDetail("ITI Trade", student.trade);
+    addDetail("Institute", student.institute);
+    addDetail("Session", student.session);
+
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent =
+      "Record found in this demo system. This is not official government verification.";
+
+    resultBox.appendChild(note);
+
+  } catch (error) {
+    showError("Server connection failed. Please try again.");
+  }
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+  verifyStudent(studentIdInput.value);
+});
+
+const params = new URLSearchParams(window.location.search);
+const qrStudentId = params.get("id");
+
+if (qrStudentId) {
+  studentIdInput.value = qrStudentId;
+  verifyStudent(qrStudentId);
+}
+</script>
+
+</body>
+</html>
