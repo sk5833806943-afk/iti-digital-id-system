@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>ITI Digital ID System</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1224;
+  color: #ffffff;
+}
+
+header {
+  background: #14213d;
+  padding: 18px;
+  border-bottom: 2px solid #d5b45b;
+}
+
+nav {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #f3cf70;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 9px 12px;
+}
+
+.hero {
+  max-width: 1100px;
+  margin: auto;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 36px;
+  color: #f3cf70;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: #c5cee0;
+  line-height: 1.8;
+  font-size: 16px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.buttons {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+  background: #e3bf62;
+  color: #10182a;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #e3bf62;
+  color: #f3cf70;
+}
+
+.section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 20px 55px;
+}
+
+.section h2 {
+  text-align: center;
+  color: #f3cf70;
+  margin-bottom: 28px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.feature {
+  background: #162440;
+  border: 1px solid #344968;
+  border-radius: 14px;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+.feature .icon {
+  font-size: 35px;
+  margin-bottom: 14px;
+}
+
+.feature h3 {
+  color: #f3cf70;
+  margin-bottom: 10px;
+}
+
+.feature p {
+  color: #bdc8dc;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.notice {
+  background: #14213d;
+  border: 1px solid #344968;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 30px;
+  text-align: center;
+  color: #c5cee0;
+  line-height: 1.7;
+}
+
+footer {
+  background: #14213d;
+  border-top: 1px solid #344968;
+  padding: 25px 15px;
+  text-align: center;
+  color: #aebbd0;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .hero {
+    padding: 45px 17px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .nav-links {
+    width: 100%;
+  }
+
+  .nav-links a {
+    padding: 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">ITI DIGITAL ID</div>
+
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/register.html">Register</a>
+      <a href="/login.html">Login</a>
+      <a href="/verify.html">Verify ID</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+
+  <h1>ITI Digital ID Portal</h1>
+
+  <p>
+    Welcome to ITI Student Digital ID and Certificate
+    Verification System.
+
+    आईटीआई डिजिटल पोर्टल में आपका स्वागत है।
+    अपना डिजिटल स्टूडेंट आईडी कार्ड बनाएँ और
+    अपने रिकॉर्ड को आसानी से Verify करें।
+  </p>
+
+  <div class="buttons">
+    <a href="/register.html" class="btn">
+      Student Registration
+    </a>
+
+    <a href="/login.html" class="btn btn-outline">
+      Student Login
+    </a>
+  </div>
+
+</section>
+
+<section class="section">
+
+  <h2>Our Services | हमारी सुविधाएँ</h2>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="icon">👨‍🎓</div>
+      <h3>Student Registration</h3>
+      <p>
+        Register as a new ITI student.
+        नए विद्यार्थी के रूप में रजिस्ट्रेशन करें।
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="icon">🪪</div>
+      <h3>Digital ID Card</h3>
+      <p>
+        Create your digital identity card.
+        अपना डिजिटल आईडी कार्ड बनाएँ।
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="icon">📱</div>
+      <h3>QR Verification</h3>
+      <p>
+        Verify student identity using QR code.
+        QR कोड से आईडी की जाँच करें।
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="icon">📜</div>
+      <h3>Certificate Verification</h3>
+      <p>
+        Check certificate verification records.
+        सर्टिफिकेट की जानकारी जाँचें।
+      </p>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <strong>Educational Demo Project</strong>
+    <p>
+      This is a demonstration project for educational purposes.
+      यह केवल शैक्षणिक प्रदर्शन के लिए बनाया गया डेमो प्रोजेक्ट है।
+    </p>
+  </div>
+
+</section>
+
+<footer>
+  ITI Digital ID System | Student Identity Portal
+  <br><br>
+  Educational Demo Project
+</footer>
+
+</body>
+</html>
