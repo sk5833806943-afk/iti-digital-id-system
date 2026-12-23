@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITI Student Digital ID Card</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #edf2fa;
+  color: #17345f;
+  padding: 20px;
+}
+
+header {
+  background: #102b55;
+  color: white;
+  padding: 17px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.container {
+  max-width: 500px;
+  margin: 25px auto;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 7px 25px #0002;
+  border: 1px solid #d5deeb;
+}
+
+.card-header {
+  background: linear-gradient(120deg, #102b55, #2460a5);
+  color: white;
+  padding: 22px 15px;
+  text-align: center;
+}
+
+.card-header h2 {
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.card-header p {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.card-body {
+  padding: 22px;
+  text-align: center;
+}
+
+.photo {
+  width: 95px;
+  height: 105px;
+  border: 3px solid #d5e2f5;
+  border-radius: 9px;
+  margin: 0 auto 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #edf2fa;
+  color: #526783;
+  font-size: 13px;
+}
+
+#studentName {
+  font-size: 21px;
+  color: #102b55;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.student-label {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.details {
+  text-align: left;
+  border-top: 1px solid #e1e7f0;
+  padding-top: 12px;
+}
+
+.detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.detail span {
+  color: #64748b;
+}
+
+.detail strong {
+  color: #17345f;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.qr-section {
+  text-align: center;
+  padding: 18px;
+  border-top: 1px dashed #bdc9da;
+}
+
+#qrcode {
+  display: flex;
+  justify-content: center;
+  margin: 12px auto;
+}
+
+#qrcode img, #qrcode canvas {
+  max-width: 130px;
+}
+
+.qr-section p {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.card-footer {
+  background: #102b55;
+  color: white;
+  text-align: center;
+  padding: 12px;
+  font-size: 12px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .back {
+  flex: 1;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #174b91;
+  color: white;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back {
+  background: #64748b;
+}
+
+#message {
+  text-align: center;
+  padding: 20px;
+  color: #b42318;
+}
+
+@media print {
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  header, .buttons, #message {
+    display: none !important;
+  }
+
+  .container {
+    margin: 10px auto;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #777;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>ITI DIGITAL ID SYSTEM</h2>
+  <p>Student Identity Card</p>
+</header>
+
+<div class="container">
+
+  <div id="message">Loading Student ID...</div>
+
+  <div class="card" id="idCard" style="display:none">
+
+    <div class="card-header">
+      <h2>ITI STUDENT ID CARD</h2>
+      <p>DIGITAL STUDENT IDENTITY</p>
+    </div>
+
+    <div class="card-body">
+
+      <div class="photo">STUDENT PHOTO</div>
+
+      <h2 id="studentName">Student Name</h2>
+      <p class="student-label">Registered ITI Student</p>
+
+      <div class="details">
+
+        <div class="detail">
+          <span>Student ID</span>
+          <strong id="studentId">-</strong>
+        </div>
+
+        <div class="detail">
+          <span>Roll Number</span>
+          <strong id="roll">-</strong>
+        </div>
+
+        <div class="detail">
+          <span>Trade</span>
+          <strong id="trade">-</strong>
+        </div>
+
+        <div class="detail">
+          <span>Institute</span>
+          <strong id="institute">-</strong>
+        </div>
+
+        <div class="detail">
+          <span>Session</span>
+          <strong id="session">-</strong>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="qr-section">
+      <strong>SCAN TO VERIFY STUDENT ID</strong>
+      <div id="qrcode"></div>
+      <p>Scan this QR Code to check student details.</p>
+    </div>
+
+    <div class="card-footer">
+      ITI Digital ID | Educational Demo Project
+    </div>
+
+  </div>
+
+  <div class="buttons">
+    <a href="/student-dashboard.html" class="back">Back</a>
+    <button onclick="window.print()">Print ID Card</button>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+async function loadStudentID() {
+  const message = document.getElementById("message");
+
+  try {
+    const response = await fetch("/api/students/me", {
+      credentials: "include"
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      message.textContent = "Please login to view your ID Card.";
+      setTimeout(() => {
+        window.location.href = "/login.html";
+      }, 1500);
+      return;
+    }
+
+    const student = result.student || result;
+    const id = student._id || student.studentId;
+
+    if (!id) {
+      message.textContent = "Student ID not found.";
+      return;
+    }
+
+    document.getElementById("studentName").textContent =
+      student.name || "-";
+
+    document.getElementById("studentId").textContent = id;
+    document.getElementById("roll").textContent =
+      student.rollNumber || student.roll || "-";
+
+    document.getElementById("trade").textContent =
+      student.trade || "-";
+
+    document.getElementById("institute").textContent =
+      student.institute || "-";
+
+    document.getElementById("session").textContent =
+      student.session || "-";
+
+    document.getElementById("message").style.display = "none";
+    document.getElementById("idCard").style.display = "block";
+
+    const qrBox = document.getElementById("qrcode");
+
+    if (typeof QRCode !== "undefined") {
+      new QRCode(qrBox, {
+        text: window.location.origin +
+          "/verify.html?id=" + encodeURIComponent(id),
+        width: 130,
+        height: 130,
+        colorDark: "#102b55",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    } else {
+      qrBox.textContent = "QR library unavailable";
+    }
+
+  } catch (error) {
+    message.textContent = "Server connection failed. Try again.";
+  }
+}
+
+loadStudentID();
+</script>
+
+</body>
+</html>
