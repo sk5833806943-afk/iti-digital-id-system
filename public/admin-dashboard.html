@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | ITI Digital ID</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #edf2fa;
+  color: #17345f;
+}
+
+header {
+  background: #102b55;
+  color: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+header h2 {
+  font-size: 19px;
+}
+
+.header-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.container {
+  width: 94%;
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+.welcome {
+  background: linear-gradient(120deg, #102b55, #2460a5);
+  color: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.welcome h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.stat {
+  background: white;
+  padding: 20px;
+  border-radius: 11px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+.stat p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.stat h2 {
+  color: #174b91;
+  font-size: 27px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.card-top h2 {
+  font-size: 19px;
+}
+
+.search {
+  width: 100%;
+  max-width: 300px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.refresh {
+  padding: 11px 15px;
+  border: none;
+  background: #174b91;
+  color: white;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 13px 11px;
+  border-bottom: 1px solid #e5eaf2;
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background: #edf2fa;
+  color: #102b55;
+}
+
+tr:hover td {
+  background: #f8faff;
+}
+
+.status {
+  color: #15803d;
+  background: #dcfce7;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+#message {
+  text-align: center;
+  padding: 22px;
+  color: #64748b;
+}
+
+.error {
+  color: #b42318 !important;
+}
+
+.empty {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media(max-width: 600px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome h1 {
+    font-size: 20px;
+  }
+
+  .card {
+    padding: 13px;
+  }
+
+  .search {
+    max-width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>ITI ADMIN PANEL</h2>
+  <button class="header-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+  <section class="welcome">
+    <h1>Admin Dashboard</h1>
+    <p>Student Management System | स्टूडेंट मैनेजमेंट</p>
+  </section>
+
+  <section class="stats">
+
+    <div class="stat">
+      <p>Total Registered Students</p>
+      <h2 id="totalStudents">0</h2>
+    </div>
+
+    <div class="stat">
+      <p>System Status</p>
+      <h2 style="font-size:19px;color:#15803d">
+        Connected
+      </h2>
+    </div>
+
+    <div class="stat">
+      <p>Dashboard</p>
+      <h2 style="font-size:19px">Admin</h2>
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <div class="card-top">
+      <h2>Registered Students</h2>
+      <button class="refresh" onclick="loadStudents()">
+        ↻ Refresh
+      </button>
+    </div>
+
+    <input
+      class="search"
+      type="search"
+      id="searchInput"
+      placeholder="Search by name, roll number or trade..."
+      oninput="filterStudents()"
+    >
+
+    <div id="message">Loading students...</div>
+
+    <div class="table-wrap" id="tableWrap"
+         style="display:none">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Roll Number</th>
+            <th>Trade</th>
+            <th>Institute</th>
+            <th>Session</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="studentTable"></tbody>
+      </table>
+
+    </div>
+
+  </section>
+
+</div>
+
+<footer>
+  ITI Student Digital ID & Certificate Verification System
+  <br>Educational Demo Project
+</footer>
+
+<script>
+let allStudents = [];
+
+function addCell(row, value) {
+  const cell = document.createElement("td");
+  cell.textContent = value || "-";
+  row.appendChild(cell);
+}
+
+function renderStudents(students) {
+  const table = document.getElementById("studentTable");
+  table.innerHTML = "";
+
+  if (!students.length) {
+    document.getElementById("tableWrap").style.display = "none";
+    document.getElementById("message").style.display = "block";
+    document.getElementById("message").textContent =
+      "No students found.";
+    return;
+  }
+
+  document.getElementById("message").style.display = "none";
+  document.getElementById("tableWrap").style.display = "block";
+
+  students.forEach(student => {
+    const row = document.createElement("tr");
+
+    addCell(row, student._id || student.studentId);
+    addCell(row, student.name);
+    addCell(row, student.rollNumber || student.roll);
+    addCell(row, student.trade);
+    addCell(row, student.institute);
+    addCell(row, student.session);
+
+    const statusCell = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = "status";
+    badge.textContent = "Registered";
+    statusCell.appendChild(badge);
+    row.appendChild(statusCell);
+
+    table.appendChild(row);
+  });
+}
+
+async function loadStudents() {
+  const message = document.getElementById("message");
+
+  message.style.display = "block";
+  message.className = "";
+  message.textContent = "Loading students...";
+
+  document.getElementById("tableWrap").style.display = "none";
+
+  try {
+    const response = await fetch("/api/admin/students", {
+      method: "GET",
+      credentials: "include"
+    });
+
+    const data = await response.json();
+
+    if (response.status === 401 || response.status === 403) {
+      message.textContent = "Admin login required. Redirecting...";
+      setTimeout(() => {
+        window.location.href = "/admin-login.html";
+      }, 1500);
+      return;
+    }
+
+    if (!response.ok) {
+      throw new Error(data.message || "Unable to load students.");
+    }
+
+    allStudents = Array.isArray(data)
+      ? data
+      : (data.students || []);
+
+    document.getElementById("totalStudents").textContent =
+      allStudents.length;
+
+    renderStudents(allStudents);
+
+  } catch (error) {
+    message.className = "error";
+    message.textContent = error.message ||
+      "Server connection failed.";
+  }
+}
+
+function filterStudents() {
+  const query = document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  const filtered = allStudents.filter(student => {
+    return [
+      student.name,
+      student.rollNumber,
+      student.roll,
+      student.trade,
+      student.institute,
+      student.session,
+      student._id,
+      student.studentId
+    ].some(value =>
+      String(value || "").toLowerCase().includes(query)
+    );
+  });
+
+  renderStudents(filtered);
+}
+
+async function logout() {
+  alert("Please use the server logout route when configured.");
+}
+
+loadStudents();
+</script>
+
+</body>
+</html>
