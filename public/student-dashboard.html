@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | ITI Digital ID</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f1f5fb;
+      color: #172554;
+    }
+
+    header {
+      background: #102b55;
+      color: white;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    header h2 {
+      font-size: 19px;
+    }
+
+    .logout {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 850px;
+      margin: 25px auto;
+    }
+
+    .welcome {
+      background: #173d70;
+      color: white;
+      padding: 25px;
+      border-radius: 13px;
+      margin-bottom: 20px;
+    }
+
+    .welcome h1 {
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 13px;
+      box-shadow: 0 4px 15px #00000012;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 18px;
+      color: #12376b;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .detail {
+      background: #f3f6fc;
+      padding: 13px;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .detail small {
+      color: #64748b;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .detail strong {
+      color: #102b55;
+      font-size: 15px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 13px 18px;
+      background: #174b91;
+      color: white;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .btn.secondary {
+      background: #e8eef8;
+      color: #173d70;
+    }
+
+    #message {
+      padding: 15px;
+      text-align: center;
+      color: #b42318;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media(max-width: 550px) {
+      .details {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>ITI DIGITAL ID</h2>
+  <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+  <section class="welcome">
+    <h1>Welcome, <span id="studentName">Student</span>!</h1>
+    <p>Student Dashboard | स्टूडेंट डैशबोर्ड</p>
+  </section>
+
+  <section class="card">
+    <h3>My Student Profile | मेरी प्रोफाइल</h3>
+
+    <div id="message">Loading your profile...</div>
+
+    <div class="details" id="details" style="display:none">
+
+      <div class="detail">
+        <small>Full Name | पूरा नाम</small>
+        <strong id="name">-</strong>
+      </div>
+
+      <div class="detail">
+        <small>Email | ईमेल</small>
+        <strong id="email">-</strong>
+      </div>
+
+      <div class="detail">
+        <small>Roll Number | रोल नंबर</small>
+        <strong id="roll">-</strong>
+      </div>
+
+      <div class="detail">
+        <small>ITI Trade | ट्रेड</small>
+        <strong id="trade">-</strong>
+      </div>
+
+      <div class="detail">
+        <small>Institute | संस्थान</small>
+        <strong id="institute">-</strong>
+      </div>
+
+      <div class="detail">
+        <small>Session | सत्र</small>
+        <strong id="session">-</strong>
+      </div>
+
+      <div class="detail">
+        <small>Student ID</small>
+        <strong id="studentId">-</strong>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Quick Actions | जरूरी विकल्प</h3>
+
+    <div class="actions">
+      <a href="/id-card.html" class="btn">View Digital ID</a>
+      <a href="/certificate.html" class="btn secondary">My Certificate</a>
+      <a href="/verify.html" class="btn secondary">Verify ID</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  ITI Student Digital ID & Certificate Verification System
+  <br>Educational Demo Project
+</footer>
+
+<script>
+  async function loadProfile() {
+    const message = document.getElementById("message");
+
+    try {
+      const response = await fetch("/api/students/me", {
+        method: "GET",
+        credentials: "include"
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        message.textContent =
+          result.message || "Please login again.";
+        setTimeout(() => {
+          window.location.href = "/login.html";
+        }, 1500);
+        return;
+      }
+
+      const student = result.student || result;
+
+      document.getElementById("studentName").textContent =
+        student.name || "Student";
+
+      document.getElementById("name").textContent =
+        student.name || "-";
+
+      document.getElementById("email").textContent =
+        student.email || "-";
+
+      document.getElementById("roll").textContent =
+        student.rollNumber || student.roll || "-";
+
+      document.getElementById("trade").textContent =
+        student.trade || "-";
+
+      document.getElementById("institute").textContent =
+        student.institute || "-";
+
+      document.getElementById("session").textContent =
+        student.session || "-";
+
+      document.getElementById("studentId").textContent =
+        student._id || student.studentId || "-";
+
+      message.style.display = "none";
+      document.getElementById("details").style.display = "grid";
+
+    } catch (error) {
+      message.textContent =
+        "Server connection failed. Please try again.";
+    }
+  }
+
+  async function logout() {
+    try {
+      await fetch("/api/students/logout", {
+        method: "POST",
+        credentials: "include"
+      });
+    } catch (error) {
+      console.log(error);
+    }
+
+    window.location.href = "/login.html";
+  }
+
+  loadProfile();
+</script>
+
+</body>
+</html>
